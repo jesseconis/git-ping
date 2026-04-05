@@ -13,6 +13,30 @@
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
-	},
+		if (request.method === "GET") {
+			  const rows = await env.git_client.prepare(`SELECT * FROM events`).all();
+			  return new Response(JSON.stringify(rows.results), {
+				headers: { "Content-Type": "application/json" }
+			  });
+			}
+
+		if (request.method !== "POST") {
+		}
+
+		const data = await request.json()
+
+		await env.git_client.prepare(`
+		  INSERT INTO events (type, repo_url, branch, commit_hash, dir)
+		  VALUES (?, ?, ?, ?, ?)
+		`)
+		.bind(
+		  data.type,
+		  data.repo_url,
+		  data.branch,
+		  data.commit_hash,
+		  data.dir
+		)
+		.run()
+		return new Response(JSON.stringify({ ok: true }))
+	  }
 } satisfies ExportedHandler<Env>;

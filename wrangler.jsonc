@@ -13,6 +13,14 @@
 	"upload_source_maps": true,
 	"compatibility_flags": [
 		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "git_client",
+			"database_name": "git_client",
+			"database_id": "f3cc8853-790a-4aea-8071-b375ba45d11b",
+			"remote": true
+		}
 	]
 	/**
 	 * Smart Placement
