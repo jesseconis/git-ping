@@ -18,9 +18,13 @@ export default {
 			  return new Response(JSON.stringify(rows.results), {
 				headers: { "Content-Type": "application/json" }
 			  });
-			}
+		}
 
-		if (request.method !== "POST") {
+		if (request.method === "POST") {
+			const secret = request.headers.get("X-Hook-Secret");
+			// const allowed = await env.HOOK_SECRET.get()
+			if (secret !== env.HOOK_SECRET) {
+		  return new Response("Unauthorized", { status: 401 });
 		}
 
 		const data = await request.json()
@@ -36,7 +40,9 @@ export default {
 		  data.commit_hash,
 		  data.dir
 		)
-		.run()
-		return new Response(JSON.stringify({ ok: true }))
+		.run();
+		return new Response(JSON.stringify({ ok: true }));
 	  }
-} satisfies ExportedHandler<Env>;
+	  return new Response("Method Not Allowed", { status: 405 });
+	}
+	} satisfies ExportedHandler<Env>;
