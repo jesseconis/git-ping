@@ -30,15 +30,16 @@ export default {
 		const data = await request.json()
 
 		await env.git_client.prepare(`
-		  INSERT INTO events (type, repo_url, branch, commit_hash, dir)
-		  VALUES (?, ?, ?, ?, ?)
+		  INSERT INTO events (type, repo_url, branch, commit_hash, dir, hostname)
+		  VALUES (?, ?, ?, ?, ?, ?)
 		`)
 		.bind(
 		  data.type,
 		  data.repo_url,
 		  data.branch,
 		  data.commit_hash,
-		  data.dir
+		  data.dir,
+			data.hostname
 		)
 		.run();
 		return new Response(JSON.stringify({ ok: true }));
