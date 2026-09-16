@@ -21,7 +21,18 @@
 			"database_id": "f3cc8853-790a-4aea-8071-b375ba45d11b",
 			"remote": true
 		}
-	]
+	],
+	"vectorize": [
+		{
+			"binding": "REPO_VECTORS",
+			"index_name": "git-ping-repos",
+			"remote": true
+		}
+	],
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	}
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement

@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ -n "${GIT_PING_CLIENT:-}" ] && [ -x "$GIT_PING_CLIENT" ]; then
+	exec "$GIT_PING_CLIENT" post-checkout "$@"
+fi
+
+if command -v git-ping-client.sh >/dev/null 2>&1; then
+	exec git-ping-client.sh post-checkout "$@"
+fi
+
+if command -v git-ping-client >/dev/null 2>&1; then
+	exec git-ping-client post-checkout "$@"
+fi
+
+printf '%s\n' "git-ping: set GIT_PING_CLIENT or put git-ping-client.sh on PATH" >&2
+exit 0
